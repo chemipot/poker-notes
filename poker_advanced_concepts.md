@@ -1,5 +1,14 @@
 # Conceptos Avanzados de Torneos - Ejercicios y Ejemplos
 
+ El documento ahora tiene ~4,150 líneas con:
+  - ✅ 40 conceptos avanzados
+  - ✅ 80+ ejemplos detallados
+  - ✅ 40+ ejercicios con respuestas ocultas
+  - ✅ Análisis matemático y estratégico
+  - ✅ Ejercicios de integración multi-concepto
+
+  Perfecto para estudiar, memorizar y sistematizar. Cada concepto tiene ejemplos prácticos y ejercicios para consolidar el aprendizaje. 🎯
+
 ## A. ICM Pressure y Stack Dynamics
 
 ### 1. No-man's land stack (25-35BB)
