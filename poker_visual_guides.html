@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Guías visuales de Texas Hold’em NL</title>
+  <style>
+    :root {
+      --ink: #162c27;
+      --muted: #48625a;
+      --page: #f4f7f5;
+      --paper: #fff;
+      --line: #c9d8d1;
+      --accent: #14644e;
+      --soft: #e8f4ed;
+      --red: #a5293f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #eaf5ef;
+        --muted: #acc2b8;
+        --page: #152420;
+        --paper: #1c3029;
+        --line: #466559;
+        --accent: #98e5c0;
+        --soft: #254038;
+        --red: #ff9baa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+      margin: 0 auto;
+      max-width: 72rem;
+      padding: clamp(.75rem, 3vw, 2rem);
+    }
+    header, section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      margin-block: 0 1rem;
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+    header { border-block-start: .35rem solid var(--accent); }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin-block: .25rem; }
+    h2 { font-size: clamp(1.45rem, 4vw, 2rem); margin-block-start: 0; }
+    h3 { font-size: 1.1rem; }
+    p, li { max-inline-size: 80ch; }
+    a { color: var(--accent); }
+    .eyebrow, .muted, caption { color: var(--muted); }
+    .eyebrow { font-size: .85rem; font-weight: 700; letter-spacing: .08em; }
+    nav ul, .grid {
+      display: grid;
+      gap: .65rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    }
+    nav ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+    nav a, .panel, details {
+      background: var(--soft);
+      border-radius: .6rem;
+      padding: .7rem .85rem;
+    }
+    nav a { display: block; font-weight: 680; }
+    .panel :first-child { margin-top: 0; }
+    .panel :last-child { margin-bottom: 0; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; min-inline-size: var(--table-min, 40rem); width: 100%; }
+    caption { padding-block: .4rem; text-align: left; }
+    th, td { border-bottom: 1px solid var(--line); padding: .6rem .7rem; text-align: left; vertical-align: top; }
+    thead th { background: var(--soft); }
+    .number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cards { display: inline-flex; flex-wrap: wrap; gap: .25rem; vertical-align: middle; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: .3rem;
+      display: inline-block;
+      font-weight: 700;
+      min-inline-size: 2.1rem;
+      padding: .1rem .25rem;
+      text-align: center;
+    }
+    .red { color: var(--red); }
+    .meter { background: var(--line); border-radius: .4rem; height: .5rem; margin: .5rem 0; }
+    .meter span { background: var(--accent); border-radius: inherit; display: block; height: 100%; width: var(--size); }
+    ol { padding-inline-start: 1.4rem; }
+    li + li { margin-block-start: .4rem; }
+    nav li + li { margin: 0; }
+    details { margin-block-start: 1rem; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { color: var(--muted); font-size: .9rem; }
+    @media print {
+      body { --ink: #162c27; --muted: #48625a; --page: #fff; --paper: #fff; --line: #c9d8d1; --accent: #14644e; --soft: #e8f4ed; --red: #a5293f; }
+      header, section { border: 0; padding: 0; }
+      .scroll { overflow: visible; }
+      table { min-inline-size: 0; }
+      tr, .panel { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header id="inicio">
+    <p class="eyebrow">TORNEOS · TEXAS HOLD’EM SIN LÍMITE</p>
+    <h1>Cuatro guías visuales de póquer</h1>
+    <p>Del primer raise al river. Las manos y los tamaños son ejemplos para comparar decisiones, no tablas de solver ni reglas universales. Salvo que se indique lo contrario, los ejemplos no tienen presión importante de premios.</p>
+    <nav aria-label="Índice de las guías">
+      <ul>
+        <li><a href="#preflop">01 · Rangos preflop</a></li>
+        <li><a href="#flop">02 · Cuándo y cuánto apostar</a></li>
+        <li><a href="#spr">03 · Jugar según el SPR</a></li>
+        <li><a href="#faroles">04 · Rangos y faroles</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section id="preflop" aria-labelledby="preflop-titulo">
+      <h2 id="preflop-titulo">01 · Rangos preflop por posición y stack</h2>
+      <p><strong>Antes de mirar la mano:</strong> comprueba quién ha entrado, cuántos quedan por hablar y cuánto puedes jugar contra ellos. En un duelo, el stack efectivo es el menor de los dos stacks; si quedan varios rivales, puede ser distinto contra cada uno.</p>
+      <div class="panel">
+        <strong>Orden preflop en mesa de seis:</strong> UTG (primero en hablar) → HJ (hijack) → CO (cutoff) → BTN (botón) → SB (ciega pequeña) → BB (ciega grande).
+      </div>
+      <h3>Si nadie ha entrado: localiza tu posición y profundidad</h3>
+      <div class="scroll" role="region" aria-label="Matriz preflop" tabindex="0">
+        <table style="--table-min: 56rem">
+          <caption>Rangos orientativos de práctica, no soluciones de solver. Mesa de seis, con antes, sin presión importante de premios y con stacks parecidos. Todos foldean hasta ti.</caption>
+          <thead>
+            <tr><th scope="col">Stack y acción</th><th scope="col">UTG</th><th scope="col">HJ</th><th scope="col">CO</th><th scope="col">BTN</th><th scope="col">SB</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="number">60 BB</span><br>Subida</th>
+              <td>55+, ATs+, A5s, KTs+, QTs+, JTs, T9s, AJo+, KQo</td>
+              <td>44+, A8s+, A2s–A5s, K9s+, Q9s+, J9s+, T9s, 98s, ATo+, KJo+, QJo</td>
+              <td>33+, A2s+, K8s+, Q9s+, J9s+, T8s+, 98s, 87s, A9o+, KTo+, QTo+, JTo</td>
+              <td>22+, A2s+, K5s+, Q7s+, J8s+, T8s+, 97s+, 86s+, 76s, 65s, A5o+, K9o+, Q9o+, J9o+, T9o</td>
+              <td>K9s: ejemplo de subida si BB foldea mucho.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="number">30 BB</span><br>Subida</th>
+              <td>66+, ATs+, A5s, KTs+, QTs+, JTs, AJo+, KQo</td>
+              <td>55+, A9s+, A4s–A5s, KTs+, QTs+, J9s+, T9s, ATo+, KJo+, QJo</td>
+              <td>44+, A2s+, K9s+, Q9s+, J9s+, T9s, 98s, A9o+, KTo+, QTo+, JTo</td>
+              <td>22+, A2s+, K7s+, Q8s+, J8s+, T8s+, 98s, 87s, A5o+, KTo+, QTo+, JTo, T9o</td>
+              <td>QTs: ejemplo de subida; decide antes qué harás ante una resubida.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="number">18 BB</span><br>Subida pequeña</th>
+              <td>77+, ATs+, KJs+, QJs, AJo+, KQo</td>
+              <td>66+, A9s+, A5s, KTs+, QTs+, JTs, ATo+, KQo</td>
+              <td>44+, A5s+, KTs+, QTs+, J9s+, T9s, A9o+, KJo+, QJo</td>
+              <td>33+, A2s+, K8s+, Q9s+, J9s+, T9s, 98s, A8o+, KTo+, QTo+, JTo</td>
+              <td>AJs: ejemplo de subida; no amplíes sin plan si BB resube mucho.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="number">10 BB</span><br>Candidatos a all-in</th>
+              <td>66+, ATs+, KQs, AJo+</td>
+              <td>55+, A9s+, KJs+, QJs, ATo+, KQo</td>
+              <td>44+, A7s+, KTs+, QTs+, JTs, A9o+, KJo+</td>
+              <td>22+, A2s+, K9s+, QTs+, JTs, T9s, A5o+, KTo+, QJo</td>
+              <td>A5s o QTs: ejemplos de all-in si BB no paga demasiado.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Cómo leerla:</strong> «s» = mismo palo; «o» = palos distintos; «66+» = parejas desde 66 hasta AA; «KTs+» = KTs, KJs y KQs. «A2s–A5s» incluye los ases del mismo palo entre A2s y A5s. La columna de SB da ejemplos, no un rango mixto de completar y subir.</p>
+      <p><strong>Ajusta, no memorices a ciegas:</strong> sin antes hay menos fichas por robar; con ciegas que pagan o resuben mucho, recorta aperturas marginales. Si queda una eliminación para premios y te cubre una ciega, no copies el rango de una fase media. BB no tiene columna de apertura: si todos foldean, gana el bote sin actuar. Si SB completa o alguien ya abrió, ya no estás abriendo un bote limpio.</p>
+      <h3>Si alguien ya abrió: no uses la matriz como tabla de calls</h3>
+      <div class="grid">
+        <div class="panel"><strong>30 BB · CO contra UTG</strong><p>UTG selectivo abre a 2,3 BB. KJo, que puede abrir en CO sin acción previa, puede foldear aquí: se enfrenta a un rango más fuerte y aún quedan tres jugadores por hablar.</p></div>
+        <div class="panel"><strong>30 BB · BB contra BTN</strong><p>BTN abre a 2 BB, SB foldea. Sin antes, BB pone 1 BB para un bote final de 4,5 BB: necesita un 22% de equity directa. Con 87s puede defender, pero el precio no garantiza recuperar toda esa equity jugando fuera de posición.</p></div>
+        <div class="panel"><strong>10 BB · BTN contra HJ</strong><p>A5s puede empujar si todos foldean, pero si HJ selectivo ya abrió, foldear puede ser mejor. Su rango de apertura no es lo mismo que el rango con el que una ciega defiende.</p></div>
+      </div>
+      <details><summary>Ejercicio · ¿Abrirías KJo en BTN con 30 BB?</summary><p>Si te llega limpia y las ciegas foldean mucho, una subida pequeña puede ganar las fichas muertas. Si UTG abrió y HJ pagó, foldear evita pagar contra dos rangos y dejar que las ciegas resuban. La posición es idéntica; la acción previa no.</p></details>
+    </section>
+
+    <section id="flop" aria-labelledby="flop-titulo">
+      <h2 id="flop-titulo">02 · Qué flops apostar y cuánto</h2>
+      <p>Una apuesta de continuación (<em>c-bet</em>) es la apuesta del agresor preflop en el flop. Que puedas apostar a menudo y que te convenga apostar grande son dos preguntas distintas.</p>
+      <ol>
+        <li><strong>Reconstruye los rangos.</strong> ¿Quién abrió, quién pagó y hubo resubida? ¿Quién tiene más manos fuertes en promedio y quién tiene más manos máximas (<em>nuts</em>)?</li>
+        <li><strong>Cuenta rivales y mira la posición.</strong> Contra dos rivales es menos probable que todos foldeen; fuera de posición no ves sus decisiones antes de actuar.</li>
+        <li><strong>Define el motivo.</strong> ¿Paga algo peor, foldea algo mejor o impides que manos con opciones vean gratis la siguiente carta? Si no puedes señalar un motivo, pasar suele ser mejor.</li>
+        <li><strong>Elige el tamaño y mira el turn.</strong> Una apuesta pequeña puede ejercer presión sobre muchas manos débiles. Una mayor compromete más fichas: piensa qué seguirá y cuánto stack quedará.</li>
+      </ol>
+      <div class="scroll" role="region" aria-label="Tableros y tamaños de apuesta" tabindex="0">
+        <table>
+          <caption>Puntos de partida de estudio, no frecuencias ni tamaños obligatorios.</caption>
+          <thead><tr><th scope="col">Flop y situación</th><th scope="col">Punto de partida</th><th scope="col">Por qué</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A♦ 7♣ 2♠ · BTN abrió, BB pagó</th><td><strong>Pequeño: 25–33%</strong> del bote con parte del rango.</td><td>BTN suele tener más ases fuertes. BB puede foldear algunas manos sin pareja ante un tamaño pequeño, pero conserva manos fuertes como 77 y 22.</td></tr>
+            <tr><th scope="row">9♠ 8♠ 7♥ · UTG abrió, BB pagó</th><td><strong>Pasa a menudo.</strong> Una apuesta más grande, p. ej. 50–75%, exige valor fuerte o un buen semifarol.</td><td>BB puede llegar con escaleras y dobles que UTG raramente abre. QQ sigue siendo una pareja fuerte, no una razón para inflar el bote sin pensar.</td></tr>
+            <tr><th scope="row">K♠ 9♠ 4♠ · BTN abrió, BB pagó</th><td><strong>Pequeño o pasa</strong> con manos medias; reserva tamaños mayores para líneas justificadas.</td><td>Ambos rangos pueden tener colores hechos. Una sola pica alta da proyecto, no color: para un color hecho aquí necesitas dos picas en mano.</td></tr>
+            <tr><th scope="row">J♥ 9♥ 6♣ · BTN contra ambas ciegas</th><td><strong>Menos faroles.</strong> Con aire, pasa; con valor fuerte o un gran proyecto, evalúa apuesta y respuesta a una subida.</td><td>Para ganar de inmediato deben foldear dos rangos. Una mano media puede querer ver el turn sin construir un bote grande.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details><summary>Ejercicio · El bote es de 9 BB: ¿3 BB o 6 BB?</summary><p>3 BB es un tercio; 6 BB, dos tercios. En A♦ 7♣ 2♠ contra BB, prueba imaginar qué foldea ante cada tamaño. Si el tamaño mayor no añade suficientes folds ni cobra más a manos peores, gastar el doble no aporta una ventaja clara. Si no esperas esos folds o tienes valor al pasar, tampoco estás obligado a apostar 3 BB.</p></details>
+    </section>
+
+    <section id="spr" aria-labelledby="spr-titulo">
+      <h2 id="spr-titulo">03 · SPR: cuánto stack queda para este bote</h2>
+      <div class="panel"><strong>SPR = stack efectivo restante ÷ bote actual.</strong> Mide ambas cantidades en la misma unidad, antes de la apuesta que estás evaluando. El resultado no lleva BB. Si tienes 40 BB detrás y solo tu rival tiene 10 BB detrás, con un bote de 10 BB el SPR es 1, no 4.</div>
+      <h3>Misma pareja, mismo flop, tres planes</h3>
+      <p>Tienes A♠ K♠ en BTN. BB pasa en <span class="cards"><span class="card red">K♦</span><span class="card">8♣</span><span class="card red">3♥</span></span> con 10 BB en el bote. Las barras comparan el stack efectivo detrás; las fronteras entre bajo, medio y alto son orientativas.</p>
+      <div class="grid">
+        <div class="panel">
+          <h3>Bajo · SPR 1</h3>
+          <div class="meter" aria-hidden="true"><span style="--size: 12.5%"></span></div>
+          <p><strong>10 BB detrás / 10 BB de bote.</strong> Si apuestas 5 BB y te pagan, quedan 5 BB para un bote de 20 BB. Con top pair fuerte puedes planear dos apuestas pequeñas si te pagan manos peores. Si te resube alguien que solo muestra manos fuertes, el SPR bajo no obliga a pagar.</p>
+        </div>
+        <div class="panel">
+          <h3>Medio · SPR 3</h3>
+          <div class="meter" aria-hidden="true"><span style="--size: 37.5%"></span></div>
+          <p><strong>30 BB detrás / 10 BB de bote.</strong> La misma apuesta pagada deja 25 BB para un bote de 20 BB. Aún puedes repartir valor entre turn y river, o pasar si la carta y la línea de BB empeoran tu mano frente a su rango.</p>
+        </div>
+        <div class="panel">
+          <h3>Alto · SPR 8</h3>
+          <div class="meter" aria-hidden="true"><span style="--size: 100%"></span></div>
+          <p><strong>80 BB detrás / 10 BB de bote.</strong> La misma apuesta pagada deja 75 BB para un bote de 20 BB. Hay valor que extraer, pero tres apuestas grandes o una resubida pueden convertir una pareja en un bote demasiado grande contra un rango fuerte.</p>
+        </div>
+      </div>
+      <p><strong>Regla de planificación:</strong> antes de apostar, imagina que te pagan. El bote de la siguiente calle será el bote actual más dos veces tu apuesta; a cada stack le queda su saldo menos esa apuesta. Así puedes ver si tu tamaño deja margen o si te acerca a jugar por todo.</p>
+      <details><summary>Ejercicio · 24 BB detrás y 8 BB en el bote</summary><p>El SPR inicial es 3. Si apuestas 4 BB y te pagan, queda un stack efectivo de 20 BB y un bote de 16 BB; el SPR del turn es 1,25. Tu apuesta no solo busca valor o folds ahora: también fija el tamaño relativo de las apuestas siguientes.</p></details>
+    </section>
+
+    <section id="faroles" aria-labelledby="faroles-titulo">
+      <h2 id="faroles-titulo">04 · Qué favorece a tu rango y con qué farolear</h2>
+      <div class="grid">
+        <div class="panel"><strong>Tablero → rangos</strong><p>La ventaja de rango pregunta quién tiene más equity en promedio. La ventaja de nuts pregunta quién tiene más combinaciones de manos máximas o casi máximas. No tienen por qué ir juntas.</p></div>
+        <div class="panel"><strong>Cartas propias → candidato</strong><p>Un bloqueador quita combinaciones posibles al rival. Para farolear, interesa quitar manos que pagarían sin quitar demasiadas que foldearían. No basta con que tu mano haya fallado el proyecto.</p></div>
+      </div>
+      <h3>Una mano completa: BTN abre y BB defiende</h3>
+      <ol>
+        <li><p><strong>Flop: K♣ 7♦ 2♣.</strong> BTN puede llegar con AA, KK, AK y KQ; BB también tiene manos fuertes, como 77, 22 o K7s. BTN puede apostar pequeño con valor y parte de sus proyectos. Q♣ T♣ es candidato a semifarol: si BB paga, puede completar color. Q♠ T♦ tiene peor equity; puede pasar, o apostar pequeño si forma parte de un rango que apuesta a menudo aquí.</p></li>
+        <li><p><strong>Turn: 5♥.</strong> BB pagó la apuesta pequeña y vuelve a pasar. En este ejemplo BTN pasa detrás. Su proyecto puede tomar la carta gratis; no está obligado a disparar otra vez solo por haber apostado flop.</p></li>
+        <li><p><strong>River: J♠.</strong> BB pasa y el color de tréboles no se completa. Si BTN considera farolear, ahora le interesa que BB sí pueda tener proyectos de tréboles fallidos que foldeen. Con Q♣ T♣ le quita algunos; con Q♠ T♦ no. Ambas manos reducen algunas combinaciones de KQ y KT, pero no necesariamente las mismas por palo. Q♠ T♦ puede ser mejor candidato si ambas manos llegan a esta línea y BB tira bastantes manos mejores.</p></li>
+      </ol>
+      <div class="scroll" role="region" aria-label="Comparación de candidatos a farol" tabindex="0">
+        <table style="--table-min: 32rem">
+          <caption>Mismo tablero y mismo rival. Compara desde la calle en que estás decidiendo.</caption>
+          <thead><tr><th scope="col">Mano</th><th scope="col">En el flop</th><th scope="col">En el river</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Q♣ T♣</th><td>Proyecto de color: mejor opción de semifarol que una mano sin proyecto de color.</td><td>Reduce proyectos fallidos que podrían foldear. A menudo pierde atractivo como farol.</td></tr>
+            <tr><th scope="row">Q♠ T♦</th><td>Sin proyecto de color: pasar conserva fichas si no hay motivo para apostar.</td><td>No bloquea proyectos fallidos de tréboles; puede ser mejor farol si siguió esta línea.</td></tr>
+            <tr><th scope="row">8♠ 8♦</th><td>Una pareja media puede pasar y realizar parte de su equity.</td><td>Gana a algunos proyectos fallidos sin apostar. No conviertas automáticamente una mano con valor al mostrar en farol.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Chequeo final:</strong> nombra qué manos mejores foldearían. Si BB paga demasiado con Jx y Kx, no fuerces el farol por tener un buen bloqueador. Apostar 6 BB en un bote de 10 BB con un farol puro necesita más de un 37,5% de folds para ganar fichas frente a abandonar: 6 ÷ (10 + 6). Si pasar aún gana a veces, también tienes que superar el valor de pasar.</p>
+      <details><summary>Ejercicio · ¿Cambiaría el plan si river fuera J♣?</summary><p>Sí. Q♣ T♣ ahora tiene color y puede valorar si le pagan colores inferiores u otras manos, teniendo en cuenta que también existen colores superiores. Con Q♠ T♦ no tienes color ni bloqueas esos calls; evita copiar el mismo plan de farol del J♠.</p></details>
+    </section>
+  </main>
+  <footer><p><a href="#inicio">Volver al índice</a> · Las decisiones cambian con el tamaño de mesa, los antes, los rivales y la estructura de premios.</p></footer>
+</body>
+</html>

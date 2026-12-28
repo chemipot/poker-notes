@@ -1,6 +1,6 @@
 # Conceptos Avanzados de Torneos - Ejercicios y Ejemplos
 
- El documento ahora tiene ~4,150 líneas con:
+ El documento incluye:
   - ✅ 40 conceptos avanzados
   - ✅ 80+ ejemplos detallados
   - ✅ 40+ ejercicios con respuestas ocultas
@@ -8,6 +8,59 @@
   - ✅ Ejercicios de integración multi-concepto
 
   Perfecto para estudiar, memorizar y sistematizar. Cada concepto tiene ejemplos prácticos y ejercicios para consolidar el aprendizaje. 🎯
+
+## Guía práctica para un torneo pequeño de Texas Hold'em NL
+
+**Para estudiar con tablas y manos comparadas:** [Guías visuales de preflop, flop, SPR y faroles](poker_visual_guides.html).
+
+### 1. Selección de manos al inicio y robos desde posición
+
+Jugar *tight* al inicio significa elegir bien con qué manos entrar, no jugar pasivo cuando entras. Abre menos manos desde posiciones tempranas y amplía desde cutoff (CO) y botón (BTN), sobre todo si las ciegas foldean mucho. Si pagan demasiado, roba menos y apuesta por valor con las manos que sí juegas.
+
+**Ejemplo:** En el nivel 2 tienes 60 BB y KJo en una mesa de nueve. Foldea desde UTG: quedan ocho jugadores y puedes acabar fuera de posición. Con KJo en BTN, si todos han foldeado y las dos ciegas suelen abandonar ante una subida, abre a 2,5 BB. No ha cambiado tu mano; han cambiado la posición y los rivales que quedan por hablar.
+
+### 2. Qué buscar según tu stack y la fase
+
+Cuenta el stack en ciegas grandes (BB) y mira también el stack efectivo: en un bote contra un solo rival, no puedes ganar ni perder contra él más de lo que tiene el stack menor. Las cifras siguientes orientan la decisión; no son fronteras rígidas.
+
+| Situación | Prioridad | Ejemplo |
+| --- | --- | --- |
+| Stack grande (50 BB o más) | Presiona stacks medios y evita inflar botes marginales contra otros grandes. | Con 60 BB en BTN y K9s, abre si te llega limpia y las ciegas de 25 y 30 BB foldean a menudo. Con las mismas 60 BB, foldea KJo en CO si un UTG selectivo con 65 BB ya abrió. |
+| Stack medio (20–40 BB) | No comprometas demasiadas fichas con una mano marginal, pero no descartes una jugada rentable solo por protegerte. | Con 28 BB y AJo en posición media ante una apertura de UTG selectivo, foldea en vez de pagar fuera de posición o resubir sin un buen plan. |
+| Stack corto (menos de 20 BB) | Busca robos y decide cómo responderás a una resubida antes de abrir. Contempla *push/fold* (ir all-in o foldear), pero no lo conviertas en automático a 19 BB. | Con 18 BB, una subida pequeña puede seguir siendo viable. Con 10 BB, A5s en BTN, antes y sin apertura previa, ir all-in es una opción de robo sin esperar una mano premium. |
+
+**Ejemplo de burbuja:** Queda una eliminación para premios. Tienes 55 BB en BTN, las ciegas tienen 28 y 30 BB y otro jugador tiene 5 BB. Si las ciegas llevan varias manos evitando botes grandes, puedes abrir K8s cuando todos foldean hasta ti: los cubres y ellos tienen un motivo para esperar. Si una ciega te cubre o defiende mucho, no des por hecho que la misma presión funcionará.
+
+### 3. Lee acciones, no solo etiquetas
+
+- **Paga demasiado:** si le has visto pagar varias apuestas de river con segunda pareja, apuesta por valor con top pair y buen kicker en un tablero seco. Reduce los faroles: que haya pagado flop y turn no significa que vaya a soltar su pareja en river.
+- **Foldea ante presión:** si paga flop y turn pero abandona con frecuencia ante apuestas de river en situaciones comparables, puede ser candidato a un farol ahí. Míralo por calle: pagar demasiado en flop no implica pagar demasiado en river.
+- **Apuesta fuerte solo por valor:** si en varios showdowns sus apuestas grandes de river han mostrado dobles parejas o mejor, y lo has visto pasar con manos medias, reduce los calls con manos que solo ganan a un farol. Una sola mano vista o una apuesta grande aislada no confirman el patrón.
+
+### 4. Una pareja no obliga a apostar tres calles
+
+**Ejemplo con top pair:** Abres A♠ J♣ en BTN y pagan ambas ciegas. En A♥ 9♦ 6♦, las dos pasan: puedes hacer una apuesta por valor y las dos pagan. En el turn 8♦ se completan proyectos de color y escalera; si vuelven a pasar, pasa detrás. Tienes pareja con la carta más alta y buen kicker, pero ahora hay dos rangos que pagaron el flop y una carta que mejora varios de sus proyectos.
+
+**Ejemplo con overpair:** Con Q♣ Q♠ en BTN, solo BB paga tu apertura. Apuestas en T♦ 9♦ 4♣ y te paga. En el turn J♦, aunque tus damas siguen por encima de todas las cartas del tablero, puedes pasar detrás: se completaron colores y escaleras y no tienes diamante. La textura y la acción importan más que la etiqueta de tu mano.
+
+### 5. Proyectos fuertes y calls con motivo
+
+**Ejemplo de proyecto:** Tienes 9♠ 8♠ en BTN. En el turn T♠ 7♠ 2♦ 4♥, BB apuesta 6 BB en un bote de 12 BB. Pagar cuesta 6 BB para un bote final de 24 BB: necesitas un 25% de equity directa. Tienes 15 cartas que completan color o escalera (9 + 8 − 2 repetidas), aproximadamente un 33% de acertar en river, aunque no todas tienen por qué darte la mano ganadora. Si estimas que tu equity real basta y el rival rara vez foldea a una subida, pagar puede ser mejor que resubir. Considera el semifarol si una subida consigue suficientes folds; tener un buen proyecto no basta por sí solo.
+
+**Ejemplo de call por curiosidad:** Tienes 9♠ 8♠ en K♦ 9♣ 5♥ 3♠ 2♣. En el river, un rival al que casi nunca has visto farolear apuesta 12 BB en un bote de 18 BB. Necesitas ganar aproximadamente el 29% de las veces para pagar, sin contar efectos de premios. Si no puedes señalar suficientes faroles o manos peores que apuesten así, foldea. Lo que invertiste antes y las ganas de verle las cartas no justifican el call.
+
+### Decálogo para repasar antes de jugar
+
+1. Juega selectivo al inicio y apuesta por valor cuando te puedan pagar manos peores.
+2. Abre más desde cutoff y botón; evita manos marginales fuera de posición.
+3. Protege tu stack sin renunciar a un enfrentamiento rentable.
+4. Presiona stacks medios que cubras y no infles botes marginales contra stacks grandes.
+5. Apuesta por valor contra quien paga demasiado; farolea menos contra él.
+6. No pagues por curiosidad: justifica el call con el precio y el rango del rival.
+7. Cuenta en BB y, por debajo de 20 BB, planifica tu respuesta antes de comprometer fichas.
+8. No sobrevalores top pair ni una overpair; presta más atención si pagan varios rivales.
+9. Ajusta la agresividad al tablero, a lo que has visto del rival y a la fase del torneo.
+10. Prioriza evitar errores grandes y extraer valor; no necesitas jugadas espectaculares.
 
 ## A. ICM Pressure y Stack Dynamics
 
