@@ -1,13 +1,70 @@
 # Conceptos Avanzados de Torneos - Ejercicios y Ejemplos
 
- El documento incluye:
-  - ✅ 40 conceptos avanzados
-  - ✅ 80+ ejemplos detallados
-  - ✅ 40+ ejercicios con respuestas ocultas
-  - ✅ Análisis matemático y estratégico
-  - ✅ Ejercicios de integración multi-concepto
+## Índice
 
-  Perfecto para estudiar, memorizar y sistematizar. Cada concepto tiene ejemplos prácticos y ejercicios para consolidar el aprendizaje. 🎯
+- [Guía práctica para un torneo pequeño de Texas Hold'em NL](#guía-práctica-para-un-torneo-pequeño-de-texas-holdem-nl)
+  - [1. Selección de manos al inicio y robos desde posición](#1-selección-de-manos-al-inicio-y-robos-desde-posición)
+  - [2. Qué buscar según tu stack y la fase](#2-qué-buscar-según-tu-stack-y-la-fase)
+  - [3. Lee acciones, no solo etiquetas](#3-lee-acciones-no-solo-etiquetas)
+  - [4. Una pareja no obliga a apostar tres calles](#4-una-pareja-no-obliga-a-apostar-tres-calles)
+  - [5. Proyectos fuertes y calls con motivo](#5-proyectos-fuertes-y-calls-con-motivo)
+  - [Decálogo para repasar antes de jugar](#decálogo-para-repasar-antes-de-jugar)
+- [Guías visuales y matrices preflop](poker_visual_guides.html)
+- [A. ICM Pressure y Stack Dynamics](#a-icm-pressure-y-stack-dynamics)
+  - [1. No-man's land stack (25-35BB)](#1-no-mans-land-stack-25-35bb)
+  - [2. Stack de 40-50BB en burbuja es el más peligroso](#2-stack-de-40-50bb-en-burbuja-es-el-más-peligroso)
+  - [3. ICM Leverage con shortstacks en mesa](#3-icm-leverage-con-shortstacks-en-mesa)
+  - [4. Covering ICM - Ventaja de cubrir por poco](#4-covering-icm---ventaja-de-cubrir-por-poco)
+  - [5. Nash Equilibrium solo aplica en HU push/fold](#5-nash-equilibrium-solo-aplica-en-hu-pushfold)
+- [B. Range Construction y Balance](#b-range-construction-y-balance)
+  - [6. Polarización vs Linear Ranges](#6-polarización-vs-linear-ranges)
+  - [7. Unblocking Effects](#7-unblocking-effects)
+  - [8. Bet Sizing Tells a Story](#8-bet-sizing-tells-a-story)
+  - [9. Equity Denial > Fold Equity en boards dinámicos](#9-equity-denial--fold-equity-en-boards-dinámicos)
+- [C. Exploitative Play Real](#c-exploitative-play-real)
+  - [10. El "Chicken Game" de la burbuja](#10-el-chicken-game-de-la-burbuja)
+  - [11. Calling Station Tell](#11-calling-station-tell)
+  - [12. Triple Barrel Bluff solo vs Thinking Players](#12-triple-barrel-bluff-solo-vs-thinking-players)
+  - [13. Table Dynamics > GTO en torneos medios/bajos](#13-table-dynamics--gto-en-torneos-mediosbajos)
+- [D. Stack Manipulation y Timing](#d-stack-manipulation-y-timing)
+  - [14. Ladder Consideration - Foldear premium en burbuja](#14-ladder-consideration---foldear-premium-en-burbuja)
+  - [15. Feature Table ICM - Nervios en TV](#15-feature-table-icm---nervios-en-tv)
+  - [16. Ante Structures - Amplía push/fold ranges](#16-ante-structures---amplía-pushfold-ranges)
+  - [17. Survival Threshold - Evita zona de muerte](#17-survival-threshold---evita-zona-de-muerte)
+- [E. Board Texture y Range Advantage](#e-board-texture-y-range-advantage)
+  - [18. Monotone Boards favorecen al agresor](#18-monotone-boards-favorecen-al-agresor)
+  - [19. Low Connected Boards - Double barrel, no triple](#19-low-connected-boards---double-barrel-no-triple)
+  - [20. Turn completa board - Agresor pierde range advantage](#20-turn-completa-board---agresor-pierde-range-advantage)
+  - [21. "Nutted Disadvantage" - Defensor tiene más nuts](#21-nutted-disadvantage---defensor-tiene-más-nuts)
+- [F. Meta-Game y Table Image Engineering](#f-meta-game-y-table-image-engineering)
+  - [22. Muestra bluffs estratégicamente](#22-muestra-bluffs-estratégicamente)
+  - [23. "Reset Image" activamente](#23-reset-image-activamente)
+  - [24. El mejor momento para robar es después de perder bote grande](#24-el-mejor-momento-para-robar-es-después-de-perder-bote-grande)
+  - [25. Table Talk tiene valor informacional](#25-table-talk-tiene-valor-informacional)
+- [G. River Play de Elite](#g-river-play-de-elite)
+  - [26. Thin Value en River - Crying Calls](#26-thin-value-en-river---crying-calls)
+  - [27. Blockers matter más en river](#27-blockers-matter-más-en-river)
+  - [28. Sizing Manipulation - Contra fish vs regs](#28-sizing-manipulation---contra-fish-vs-regs)
+  - [29. River Check-Raise Bluff - Sobrevalorado en torneos](#29-river-check-raise-bluff---sobrevalorado-en-torneos)
+- [H. Situaciones Específicas Mal Jugadas](#h-situaciones-específicas-mal-jugadas)
+  - [30. Squeeze Play requiere >40BB y fold equity vs ambos](#30-squeeze-play-requiere-40bb-y-fold-equity-vs-ambos)
+  - [31. Defend BB más amplio vs small opens pero con estrategia mixta](#31-defend-bb-más-amplio-vs-small-opens-pero-con-estrategia-mixta)
+  - [32. Light 3-bets en torneos son sobrevalorados](#32-light-3-bets-en-torneos-son-sobrevalorados)
+  - [33. El peor leak de stacks medios: Call 3-bet OOP con manos marginales](#33-el-peor-leak-de-stacks-medios-call-3-bet-oop-con-manos-marginales)
+- [I. Concepts That Separate Winners](#i-concepts-that-separate-winners)
+  - [34. EV en chips ≠ Equity en $$$](#34-ev-en-chips--equity-en-)
+  - [35. "Pressure Points" - Identifica spots incómodos del rival](#35-pressure-points---identifica-spots-incómodos-del-rival)
+  - [36. Stack Preservation > Chip Accumulation (20-30BB en middle stages)](#36-stack-preservation--chip-accumulation-20-30bb-en-middle-stages)
+  - [37. "Tournament Life Complexity" - Spots más difíciles no son all-in or fold](#37-tournament-life-complexity---spots-más-difíciles-no-son-all-in-or-fold)
+- [J. Mental Game Real](#j-mental-game-real)
+  - [38. El mayor leak: Vengarse, evitar confrontations, jugar different después de flips](#38-el-mayor-leak-vengarse-evitar-confrontations-jugar-different-después-de-flips)
+  - [39. Sunken Cost Fallacy mata torneos](#39-sunken-cost-fallacy-mata-torneos)
+  - [40. Reconoce "Scared Money" - Si un bote te pone nervioso, foldea](#40-reconoce-scared-money---si-un-bote-te-pone-nervioso-foldea)
+- [Resumen Final: El Consejo Más Experto de Todos](#resumen-final-el-consejo-más-experto-de-todos)
+- [Ejercicios de Integración Final](#ejercicios-de-integración-final)
+  - [Ejercicio Completo 1: Combina múltiples conceptos](#ejercicio-completo-1-combina-múltiples-conceptos)
+  - [Ejercicio Completo 2](#ejercicio-completo-2)
+- [El documento incluye](#el-documento-incluye)
 
 ## Guía práctica para un torneo pequeño de Texas Hold'em NL
 
@@ -4205,6 +4262,16 @@ No all-in, no fold. Navega spot con stack medio = skill de ganadores.
 </details>
 
 ---
+
+## El documento incluye
+
+- ✅ 40 conceptos avanzados
+- ✅ 80+ ejemplos detallados
+- ✅ 40+ ejercicios con respuestas ocultas
+- ✅ Análisis matemático y estratégico
+- ✅ Ejercicios de integración multi-concepto
+
+Perfecto para estudiar, memorizar y sistematizar. Cada concepto tiene ejemplos prácticos y ejercicios para consolidar el aprendizaje. 🎯
 
 **FIN DEL DOCUMENTO**
 
