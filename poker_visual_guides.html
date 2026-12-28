@@ -15,8 +15,16 @@
       --accent: #14644e;
       --soft: #e8f4ed;
       --red: #a5293f;
+      --range-1: #9ed5bd;
+      --range-2: #c9e5a7;
+      --range-3: #ffe4a1;
+      --range-4: #ffd0a5;
+      --range-5: #a9d7fc;
+      --range-6: #d6c9fb;
+      --range-7: #f8c3db;
+      --range-8: #cedce5;
     }
-    @media (prefers-color-scheme: dark) {
+    @media screen and (prefers-color-scheme: dark) {
       :root {
         --ink: #eaf5ef;
         --muted: #acc2b8;
@@ -26,6 +34,14 @@
         --accent: #98e5c0;
         --soft: #254038;
         --red: #ff9baa;
+        --range-1: #24604e;
+        --range-2: #46592d;
+        --range-3: #635122;
+        --range-4: #69452c;
+        --range-5: #254c70;
+        --range-6: #493e6c;
+        --range-7: #693b55;
+        --range-8: #3a505e;
       }
     }
     * { box-sizing: border-box; }
@@ -92,6 +108,34 @@
     nav li + li { margin: 0; }
     details { margin-block-start: 1rem; }
     summary { cursor: pointer; font-weight: 700; }
+    .range-1 { --range: var(--range-1); }
+    .range-2 { --range: var(--range-2); }
+    .range-3 { --range: var(--range-3); }
+    .range-4 { --range: var(--range-4); }
+    .range-5 { --range: var(--range-5); }
+    .range-6 { --range: var(--range-6); }
+    .range-7 { --range: var(--range-7); }
+    .range-8 { --range: var(--range-8); }
+    .range-key { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; }
+    .range-key li {
+      background: var(--range, var(--paper));
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+      margin: 0;
+      padding: .15rem .45rem;
+    }
+    .range-defs { position: absolute; }
+    .range-marker { fill: var(--ink); font: bold .31px system-ui, sans-serif; text-anchor: middle; }
+    .range-tile { fill: var(--range); }
+    .range-lines { fill: none; stroke: var(--line); stroke-width: .025; }
+    .range-labels { fill: var(--ink); font: 600 .41px monospace; white-space: pre; }
+    .matrix { margin: .7rem 0; max-width: 36rem; }
+    .matrix svg { background: var(--paper); display: block; width: 100%; }
+    .matrix figcaption { color: var(--muted); margin-top: .55rem; }
+    @media (max-width: 32rem) {
+      .range-stack { padding-inline: .35rem; }
+      .range-stack summary { margin-inline: .35rem; }
+    }
     footer { color: var(--muted); font-size: .9rem; }
     @media print {
       body { --ink: #162c27; --muted: #48625a; --page: #fff; --paper: #fff; --line: #c9d8d1; --accent: #14644e; --soft: #e8f4ed; --red: #a5293f; }
@@ -103,6 +147,38 @@
   </style>
 </head>
 <body>
+  <svg class="range-defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="r1" patternUnits="userSpaceOnUse" width="1" height="1" class="range-1"><rect class="range-tile" width="1" height="1"/><text class="range-marker" x=".5" y=".82">1</text></pattern>
+      <pattern id="r2" patternUnits="userSpaceOnUse" width="1" height="1" class="range-2"><rect class="range-tile" width="1" height="1"/><text class="range-marker" x=".5" y=".82">2</text></pattern>
+      <pattern id="r3" patternUnits="userSpaceOnUse" width="1" height="1" class="range-3"><rect class="range-tile" width="1" height="1"/><text class="range-marker" x=".5" y=".82">3</text></pattern>
+      <pattern id="r4" patternUnits="userSpaceOnUse" width="1" height="1" class="range-4"><rect class="range-tile" width="1" height="1"/><text class="range-marker" x=".5" y=".82">4</text></pattern>
+      <pattern id="r5" patternUnits="userSpaceOnUse" width="1" height="1" class="range-5"><rect class="range-tile" width="1" height="1"/><text class="range-marker" x=".5" y=".82">5</text></pattern>
+      <pattern id="r6" patternUnits="userSpaceOnUse" width="1" height="1" class="range-6"><rect class="range-tile" width="1" height="1"/><text class="range-marker" x=".5" y=".82">6</text></pattern>
+      <pattern id="r7" patternUnits="userSpaceOnUse" width="1" height="1" class="range-7"><rect class="range-tile" width="1" height="1"/><text class="range-marker" x=".5" y=".82">7</text></pattern>
+      <pattern id="r8" patternUnits="userSpaceOnUse" width="1" height="1" class="range-8"><rect class="range-tile" width="1" height="1"/><text class="range-marker" x=".5" y=".82">8</text></pattern>
+      <pattern id="bb-call" patternUnits="userSpaceOnUse" width="1" height="1" class="range-1"><rect class="range-tile" width="1" height="1"/><text class="range-marker" x=".5" y=".82">C</text></pattern>
+      <pattern id="bb-raise" patternUnits="userSpaceOnUse" width="1" height="1" class="range-5"><rect class="range-tile" width="1" height="1"/><text class="range-marker" x=".5" y=".82">R</text></pattern>
+      <g id="range-grid">
+        <path class="range-lines" d="M1 1H14V14H1ZM2 1v13m1-13v13m1-13v13m1-13v13m1-13v13m1-13v13m1-13v13m1-13v13m1-13v13m1-13v13m1-13v13m1-13v13M1 2h13m-13 1h13m-13 1h13m-13 1h13m-13 1h13m-13 1h13m-13 1h13m-13 1h13m-13 1h13m-13 1h13m-13 1h13m-13 1h13"/>
+        <g class="range-labels" xml:space="preserve">
+          <text x="1" y="1.43" textLength="13" lengthAdjust="spacingAndGlyphs"> AA   AKs  AQs  AJs  ATs  A9s  A8s  A7s  A6s  A5s  A4s  A3s  A2s </text>
+          <text x="1" y="2.43" textLength="13" lengthAdjust="spacingAndGlyphs"> AKo  KK   KQs  KJs  KTs  K9s  K8s  K7s  K6s  K5s  K4s  K3s  K2s </text>
+          <text x="1" y="3.43" textLength="13" lengthAdjust="spacingAndGlyphs"> AQo  KQo  QQ   QJs  QTs  Q9s  Q8s  Q7s  Q6s  Q5s  Q4s  Q3s  Q2s </text>
+          <text x="1" y="4.43" textLength="13" lengthAdjust="spacingAndGlyphs"> AJo  KJo  QJo  JJ   JTs  J9s  J8s  J7s  J6s  J5s  J4s  J3s  J2s </text>
+          <text x="1" y="5.43" textLength="13" lengthAdjust="spacingAndGlyphs"> ATo  KTo  QTo  JTo  TT   T9s  T8s  T7s  T6s  T5s  T4s  T3s  T2s </text>
+          <text x="1" y="6.43" textLength="13" lengthAdjust="spacingAndGlyphs"> A9o  K9o  Q9o  J9o  T9o  99   98s  97s  96s  95s  94s  93s  92s </text>
+          <text x="1" y="7.43" textLength="13" lengthAdjust="spacingAndGlyphs"> A8o  K8o  Q8o  J8o  T8o  98o  88   87s  86s  85s  84s  83s  82s </text>
+          <text x="1" y="8.43" textLength="13" lengthAdjust="spacingAndGlyphs"> A7o  K7o  Q7o  J7o  T7o  97o  87o  77   76s  75s  74s  73s  72s </text>
+          <text x="1" y="9.43" textLength="13" lengthAdjust="spacingAndGlyphs"> A6o  K6o  Q6o  J6o  T6o  96o  86o  76o  66   65s  64s  63s  62s </text>
+          <text x="1" y="10.43" textLength="13" lengthAdjust="spacingAndGlyphs"> A5o  K5o  Q5o  J5o  T5o  95o  85o  75o  65o  55   54s  53s  52s </text>
+          <text x="1" y="11.43" textLength="13" lengthAdjust="spacingAndGlyphs"> A4o  K4o  Q4o  J4o  T4o  94o  84o  74o  64o  54o  44   43s  42s </text>
+          <text x="1" y="12.43" textLength="13" lengthAdjust="spacingAndGlyphs"> A3o  K3o  Q3o  J3o  T3o  93o  83o  73o  63o  53o  43o  33   32s </text>
+          <text x="1" y="13.43" textLength="13" lengthAdjust="spacingAndGlyphs"> A2o  K2o  Q2o  J2o  T2o  92o  82o  72o  62o  52o  42o  32o  22  </text>
+        </g>
+      </g>
+    </defs>
+  </svg>
   <header id="inicio">
     <p class="eyebrow">TORNEOS · TEXAS HOLD’EM SIN LÍMITE</p>
     <h1>Cuatro guías visuales de póquer</h1>
@@ -121,60 +197,185 @@
       <h2 id="preflop-titulo">01 · Rangos preflop por posición y stack</h2>
       <p><strong>Antes de mirar la mano:</strong> comprueba quién ha entrado, cuántos quedan por hablar y cuánto puedes jugar contra ellos. En un duelo, el stack efectivo es el menor de los dos stacks; si quedan varios rivales, puede ser distinto contra cada uno.</p>
       <div class="panel">
-        <strong>Orden preflop en mesa de seis:</strong> UTG (primero en hablar) → HJ (hijack) → CO (cutoff) → BTN (botón) → SB (ciega pequeña) → BB (ciega grande).
+        <p><strong>Mesa de 9:</strong> UTG → UTG+1 → UTG+2 → LJ → HJ → CO → BTN → SB → BB.</p>
+        <p><strong>Mesa de 6:</strong> empieza en <strong>4 · LJ</strong>, que se llama UTG en esa mesa. En ambos casos quedan cinco por hablar desde ese asiento. HJ, CO, BTN y las ciegas conservan el mismo número de rivales detrás: puedes usar los mismos rangos como punto de partida, no como soluciones idénticas de solver.</p>
       </div>
-      <h3>Si nadie ha entrado: localiza tu posición y profundidad</h3>
-      <div class="scroll" role="region" aria-label="Matriz preflop" tabindex="0">
-        <table style="--table-min: 56rem">
-          <caption>Rangos orientativos de práctica, no soluciones de solver. Mesa de seis, con antes, sin presión importante de premios y con stacks parecidos. Todos foldean hasta ti.</caption>
-          <thead>
-            <tr><th scope="col">Stack y acción</th><th scope="col">UTG</th><th scope="col">HJ</th><th scope="col">CO</th><th scope="col">BTN</th><th scope="col">SB</th></tr>
-          </thead>
+      <h3>Matrices de 13 × 13 manos: abre la de tu stack</h3>
+      <p>Rangos orientativos, no resultados de solver: todos foldean hasta ti, hay antes, stacks parecidos y poca presión de premios. En la diagonal van las parejas; arriba, manos del mismo palo (<strong>s</strong>); abajo, manos de palos distintos (<strong>o</strong>).</p>
+      <ul class="range-key" aria-label="Clave de posiciones de las matrices">
+        <li class="range-1"><strong>1</strong> UTG (9)</li>
+        <li class="range-2"><strong>2</strong> UTG+1 (9)</li>
+        <li class="range-3"><strong>3</strong> UTG+2 (9)</li>
+        <li class="range-4"><strong>4</strong> LJ (9) / UTG (6)</li>
+        <li class="range-5"><strong>5</strong> HJ</li>
+        <li class="range-6"><strong>6</strong> CO</li>
+        <li class="range-7"><strong>7</strong> BTN</li>
+        <li class="range-8"><strong>8</strong> SB</li>
+        <li>Sin número: fuera del rango</li>
+      </ul>
+      <p><strong>Cada número indica la primera posición que juega esa mano.</strong> Tu rango incluye ese número y todos los menores. Ejemplo: con 30 BB, KJo lleva <strong>5</strong>: se abre desde HJ en adelante, no desde LJ ni desde UTG en una mesa de 9.</p>
+      <details class="range-stack">
+        <summary>60 BB · Subida de apertura</summary>
+        <figure class="matrix">
+          <svg viewBox=".98 .98 13.04 13.04" role="img" aria-labelledby="matrix-60">
+            <title id="matrix-60">Matriz de las 169 manos a 60 BB, con la primera posición de apertura indicada del 1 al 8</title>
+            <path fill="url(#r1)" d="M1 1h4v1h-4zM1 2h3v1h-3zM1 3h1v1h-1zM3 3h1v1h-1zM4 4h1v1h-1zM5 5h1v1h-1zM6 6h1v1h-1zM7 7h1v1h-1z"/>
+            <path fill="url(#r2)" d="M5 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM8 8h1v1h-1z"/>
+            <path fill="url(#r3)" d="M10 1h1v1h-1zM2 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM9 9h1v1h-1z"/>
+            <path fill="url(#r4)" d="M5 2h1v1h-1zM5 3h1v1h-1zM6 5h1v1h-1zM10 10h1v1h-1z"/>
+            <path fill="url(#r5)" d="M6 1h2v1h-2zM11 1h3v1h-3zM6 2h1v1h-1zM6 3h1v1h-1zM2 4h2v1h-2zM6 4h1v1h-1zM1 5h1v1h-1zM7 6h1v1h-1zM11 11h1v1h-1z"/>
+            <path fill="url(#r6)" d="M8 1h2v1h-2zM7 2h1v1h-1zM2 5h3v1h-3zM7 5h1v1h-1zM1 6h1v1h-1zM8 7h1v1h-1zM12 12h1v1h-1z"/>
+            <path fill="url(#r7)" d="M8 2h3v1h-3zM7 3h2v1h-2zM7 4h1v1h-1zM2 6h4v1h-4zM8 6h1v1h-1zM1 7h1v1h-1zM9 7h1v1h-1zM1 8h1v1h-1zM9 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM1 10h1v1h-1zM13 13h1v1h-1z"/>
+            <path fill="url(#r8)" d="M11 2h2v1h-2zM9 3h1v1h-1zM8 4h1v1h-1zM8 5h1v1h-1zM9 6h1v1h-1zM2 7h5v1h-5zM10 8h1v1h-1zM11 10h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1z"/>
+            <use href="#range-grid"/>
+          </svg>
+          <figcaption>55 y T9s empiezan en 4 · LJ, no en UTG de mesa de 9.</figcaption>
+        </figure>
+      </details>
+      <details class="range-stack" open>
+        <summary>30 BB · Subida de apertura</summary>
+        <figure class="matrix">
+          <svg viewBox=".98 .98 13.04 13.04" role="img" aria-labelledby="matrix-30">
+            <title id="matrix-30">Matriz de las 169 manos a 30 BB, con la primera posición de apertura indicada del 1 al 8</title>
+            <path fill="url(#r1)" d="M1 1h4v1h-4zM1 2h3v1h-3zM1 3h1v1h-1zM3 3h1v1h-1zM4 4h1v1h-1zM5 5h1v1h-1zM6 6h1v1h-1zM7 7h1v1h-1z"/>
+            <path fill="url(#r2)" d="M5 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM8 8h1v1h-1z"/>
+            <path fill="url(#r3)" d="M2 3h1v1h-1zM1 4h1v1h-1zM9 9h1v1h-1z"/>
+            <path fill="url(#r4)" d="M10 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 4h1v1h-1z"/>
+            <path fill="url(#r5)" d="M6 1h1v1h-1zM11 1h1v1h-1zM2 4h2v1h-2zM6 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM10 10h1v1h-1z"/>
+            <path fill="url(#r6)" d="M7 1h3v1h-3zM12 1h2v1h-2zM6 2h1v1h-1zM6 3h1v1h-1zM2 5h3v1h-3zM1 6h1v1h-1zM7 6h1v1h-1zM11 11h1v1h-1z"/>
+            <path fill="url(#r7)" d="M7 2h2v1h-2zM7 3h1v1h-1zM7 4h1v1h-1zM7 5h1v1h-1zM5 6h1v1h-1zM1 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM12 12h1v1h-1zM13 13h1v1h-1z"/>
+            <path fill="url(#r8)" d="M9 2h2v1h-2zM8 3h2v1h-2zM8 4h1v1h-1zM8 5h1v1h-1zM2 6h3v1h-3zM8 6h1v1h-1zM9 8h1v1h-1zM10 9h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1z"/>
+            <use href="#range-grid"/>
+          </svg>
+          <figcaption>UTG de 9 abre el 6,2% de las combinaciones de esta guía; UTG de 6 (LJ) abre el 11,0%. Por ejemplo, AJo y 66 se quedan fuera desde UTG de 9, pero entran desde LJ. Son porcentajes del rango dibujado, no frecuencias de solver.</figcaption>
+        </figure>
+      </details>
+      <details class="range-stack">
+        <summary>18 BB · Subida pequeña; prepara la respuesta al all-in</summary>
+        <figure class="matrix">
+          <svg viewBox=".98 .98 13.04 13.04" role="img" aria-labelledby="matrix-18">
+            <title id="matrix-18">Matriz de las 169 manos a 18 BB, con la primera posición de apertura indicada del 1 al 8</title>
+            <path fill="url(#r1)" d="M1 1h3v1h-3zM1 2h2v1h-2zM3 3h1v1h-1zM4 4h1v1h-1zM5 5h1v1h-1zM6 6h1v1h-1z"/>
+            <path fill="url(#r2)" d="M4 1h1v1h-1zM3 2h1v1h-1zM1 3h1v1h-1zM7 7h1v1h-1z"/>
+            <path fill="url(#r3)" d="M4 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM8 8h1v1h-1z"/>
+            <path fill="url(#r4)" d="M5 1h1v1h-1zM1 4h1v1h-1z"/>
+            <path fill="url(#r5)" d="M6 1h1v1h-1zM10 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM9 9h1v1h-1z"/>
+            <path fill="url(#r6)" d="M7 1h3v1h-3zM2 4h2v1h-2zM6 4h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM10 10h1v1h-1zM11 11h1v1h-1z"/>
+            <path fill="url(#r7)" d="M11 1h3v1h-3zM6 2h2v1h-2zM6 3h1v1h-1zM2 5h3v1h-3zM7 6h1v1h-1zM1 7h1v1h-1zM12 12h1v1h-1z"/>
+            <path fill="url(#r8)" d="M8 2h2v1h-2zM7 3h1v1h-1zM7 4h1v1h-1zM7 5h1v1h-1zM2 6h2v1h-2zM5 6h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM13 13h1v1h-1z"/>
+            <use href="#range-grid"/>
+          </svg>
+          <figcaption>ATs empieza en 4 · LJ. Que una mano entre en el rango para abrir no significa que deba pagar un all-in.</figcaption>
+        </figure>
+      </details>
+      <details class="range-stack">
+        <summary>10 BB · Candidatos a all-in si nadie ha abierto</summary>
+        <figure class="matrix">
+          <svg viewBox=".98 .98 13.04 13.04" role="img" aria-labelledby="matrix-10">
+            <title id="matrix-10">Matriz de las 169 manos a 10 BB, con la primera posición orientativa de all-in indicada del 1 al 8</title>
+            <path fill="url(#r1)" d="M1 1h4v1h-4zM1 2h3v1h-3zM1 3h1v1h-1zM3 3h1v1h-1zM4 4h1v1h-1zM5 5h1v1h-1zM6 6h1v1h-1zM7 7h1v1h-1z"/>
+            <path fill="url(#r2)" d="M5 1h1v1h-1zM8 8h1v1h-1z"/>
+            <path fill="url(#r3)" d="M1 4h1v1h-1z"/>
+            <path fill="url(#r4)" d="M9 9h1v1h-1z"/>
+            <path fill="url(#r5)" d="M6 1h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM1 5h1v1h-1zM10 10h1v1h-1z"/>
+            <path fill="url(#r6)" d="M7 1h2v1h-2zM5 2h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM1 6h1v1h-1zM11 11h1v1h-1z"/>
+            <path fill="url(#r7)" d="M9 1h5v1h-5zM6 2h1v1h-1zM3 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM12 12h1v1h-1zM13 13h1v1h-1z"/>
+            <path fill="url(#r8)" d="M7 2h4v1h-4zM6 3h3v1h-3zM6 4h2v1h-2zM3 5h2v1h-2zM7 5h1v1h-1zM2 6h4v1h-4zM7 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1z"/>
+            <use href="#range-grid"/>
+          </svg>
+          <figcaption>A5s empieza en 7 · BTN. Los antes, el rango de call de las ciegas y la burbuja pueden cambiar si merece la pena empujar.</figcaption>
+        </figure>
+      </details>
+      <p><strong>Ajustes:</strong> recorta manos marginales si las ciegas pagan o resuben mucho, si no hay antes o si te cubren cerca de premios. La guía simplifica SB a subir o all-in según el stack; completar también puede ser viable. BB gana sin actuar si todos foldean, así que no tiene rango de apertura.</p>
+      <details><summary>Ejercicio · ¿Abrirías KJo en BTN con 30 BB?</summary><p>Si te llega limpia y las ciegas foldean mucho, una subida pequeña puede ganar las fichas muertas. Si UTG abrió y HJ pagó, foldear evita pagar contra dos rangos y dejar que las ciegas resuban. La posición es idéntica; la acción previa no.</p></details>
+      <h3 id="preflop-con-accion">Preflop cuando ya hubo acción</h3>
+      <p>Las matrices anteriores son para abrir. Con 30 BB, KJo puede abrir desde CO, pero ante una subida de un UTG selectivo y tres jugadores aún por hablar puede ser fold. Elige la situación antes de buscar tu mano.</p>
+      <nav aria-label="Casuísticas preflop">
+        <ul>
+          <li><a href="#defensa-bb">Defender la BB</a></li>
+          <li><a href="#limpers">Uno o varios limpers</a></li>
+          <li><a href="#stack-corto">Stack corto con acción</a></li>
+          <li><a href="#respuesta-3bet">Me hacen 3-bet</a></li>
+          <li><a href="#ajuste-icm">Burbuja e ICM</a></li>
+        </ul>
+      </nav>
+
+      <h4 id="defensa-bb">A · Defensa de ciega grande a 30 BB</h4>
+      <p><strong>Mismo precio, distinto rival:</strong> el abridor sube a 2 BB, todos los demás foldean, la SB puso 0,5 BB y hay un ante total de 1 BB. Ya pusiste tu ciega de 1 BB: pagas 1 BB más para un bote final de 5,5 BB. Necesitas un <strong>18,2% de equity directa</strong> (sin ante sería 1 / 4,5 = 22,2%). Eso es un precio, no permiso para pagar con cualquier mano: fuera de posición quizá no puedas realizar toda tu equity.</p>
+      <p>Las dos matrices enseñan opciones simplificadas con stacks de 30 BB efectivos y poca presión de premios. No son frecuencias GTO. Aquí UTG es el primer asiento de una mesa de 9 y abre selectivo; BTN abre bastante más manos. Si UTG es el de una mesa de 6 o el rival juega distinto, no copies su tabla sin ajustar.</p>
+      <ul class="range-key" aria-label="Clave de defensa de ciega grande">
+        <li class="range-1"><strong>C</strong> · Paga</li>
+        <li class="range-5"><strong>R</strong> · Resube (3-bet)</li>
+        <li>Sin letra · Foldea</li>
+      </ul>
+      <div class="grid">
+        <figure class="matrix">
+          <svg viewBox=".98 .98 13.04 13.04" role="img" aria-labelledby="bb-utg">
+            <title id="bb-utg">Defensa de BB contra UTG de nueve jugadores a 30 BB; rangos en texto debajo</title>
+            <path fill="url(#bb-call)" d="M3 1h11v1h-11zM3 2h3v1h-3zM1 3h2v1h-2zM4 3h2v1h-2zM4 4h2v1h-2zM5 5h2v1h-2zM6 6h2v1h-2zM7 7h2v1h-2zM8 8h1v1h-1zM9 9h1v1h-1zM10 10h1v1h-1zM11 11h1v1h-1zM12 12h1v1h-1zM13 13h1v1h-1z"/>
+            <path fill="url(#bb-raise)" d="M1 1h2v1h-2zM1 2h2v1h-2zM3 3h1v1h-1z"/>
+            <use href="#range-grid"/>
+          </svg>
+          <figcaption><strong>BB contra UTG de 9.</strong> K9s foldea; JJ paga; QQ resube. Hay menos manos peores que te paguen una resubida.</figcaption>
+        </figure>
+        <figure class="matrix">
+          <svg viewBox=".98 .98 13.04 13.04" role="img" aria-labelledby="bb-btn">
+            <title id="bb-btn">Defensa de BB contra BTN a 30 BB; rangos en texto debajo</title>
+            <path fill="url(#bb-call)" d="M4 1h6v1h-6zM12 1h2v1h-2zM3 2h1v1h-1zM5 2h5v1h-5zM1 3h2v1h-2zM5 3h3v1h-3zM1 4h3v1h-3zM5 4h3v1h-3zM1 5h4v1h-4zM6 5h2v1h-2zM5 6h4v1h-4zM7 7h3v1h-3zM8 8h3v1h-3zM9 9h2v1h-2zM10 10h2v1h-2zM11 11h1v1h-1zM12 12h1v1h-1zM13 13h1v1h-1z"/>
+            <path fill="url(#bb-raise)" d="M1 1h3v1h-3zM10 1h2v1h-2zM1 2h2v1h-2zM4 2h1v1h-1zM3 3h2v1h-2zM4 4h1v1h-1zM5 5h1v1h-1z"/>
+            <use href="#range-grid"/>
+          </svg>
+          <figcaption><strong>BB contra BTN.</strong> K9s pasa a call y JJ a 3-bet. A5s puede resubir porque bloquea algunos ases fuertes y conserva equity si pagan, no porque siempre sea rentable farolearlo.</figcaption>
+        </figure>
+      </div>
+      <details>
+        <summary>Ver las dos matrices en texto</summary>
+        <p><strong>Contra UTG.</strong> Resube: QQ+, AKs, AKo. Paga: 22–JJ, A2s–AQs, KTs+, QTs+, JTs, T9s, 98s, 87s, AQo y KQo.</p>
+        <p><strong>Contra BTN.</strong> Resube: TT+, AQs, AKs, AKo, A5s, A4s, KJs y QJs. Paga: 22–99, A2s–AJs (excepto A4s y A5s), K6s+ (excepto KJs), Q8s+ (excepto QJs), J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, ATo–AQo, KTo+, QTo+, JTo y T9o.</p>
+        <p>El resto foldea en esta simplificación. Con «+», sube la segunda carta manteniendo la primera: KTs+ incluye KTs, KJs y KQs; con parejas, QQ+ incluye QQ, KK y AA.</p>
+      </details>
+      <p><strong>Si abre a 3 BB en vez de 2:</strong> pagas 2 BB para un bote final de 7,5 BB (26,7%); revisa los calls marginales. Si haces 3-bet, un tamaño ilustrativo contra 2 BB es 7–8 BB desde BB. Decide de antemano cómo responderás si el abridor empuja.</p>
+
+      <h4 id="limpers">B · Si alguien limpea: aislar, pagar detrás o foldear</h4>
+      <p><em>Limpear</em> es entrar pagando 1 BB sin subida. Una subida de aislamiento intenta jugar contra menos rivales, pero no garantiza que las ciegas o los limpers abandonen.</p>
+      <div class="grid">
+        <div class="panel"><strong>Sube para aislar</strong><p>Con 35 BB y AJs en BTN, HJ limpea y suele pagar con ases peores. Subir, por ejemplo, a 4 BB busca valor y puede sacar a las ciegas. Con dos limpers que pagan a menudo, una subida a 5 BB puede cobrar más a manos peores; no esperes necesariamente quedarte mano a mano.</p></div>
+        <div class="panel"><strong>Paga detrás si el contexto ayuda</strong><p>Con 55 BB efectivos y 76s en BTN, dos jugadores limpean y las ciegas casi nunca resuben. Pagar 1 BB puede tener sentido en posición si puedes foldear flops malos. Con 12 BB efectivos o una ciega que resube mucho, pierdes margen para pagar y esperar un buen flop.</p></div>
+        <div class="panel"><strong>Foldea manos dominadas</strong><p>Con K7o en CO tras un limp de UTG y otro de HJ, foldea. Si ligas rey, pueden llevar un kicker mejor; además queda el botón por hablar, así que no tienes garantizada la posición.</p></div>
+      </div>
+      <details><summary>Ejercicio · ¿Aislar con KJo a un jugador que nunca foldea?</summary><p>Depende de con qué paga. Si limpea y paga con muchos reyes y jotas peores, puedes subir por valor desde BTN. Si su limp temprano suele incluir manos fuertes o varios rivales pagarán, el motivo para aislar se debilita: no conviertas la subida en un robo que necesita folds que no vas a conseguir.</p></details>
+
+      <h4 id="stack-corto">C · De 10 a 18 BB: resubir all-in no es pagar uno</h4>
+      <div class="grid">
+        <div class="panel"><strong>Resubir all-in: aún puedes ganar por fold</strong><p>Con 15 BB efectivos en BB, BTN abre a 2 BB y SB foldea. A5s puede ser candidato si BTN abre amplio y abandona una parte importante de su rango: bloqueas algunas manos fuertes con as y aún puedes mejorar si paga. Contra quien abre casi solo manos fuertes o paga casi todo lo que abre, foldear puede ser mejor. No traslades el rango de all-in cuando nadie ha entrado.</p></div>
+        <div class="panel"><strong>Pagar un all-in: no generas folds</strong><p>BTN empuja 10 BB, SB foldea y en BB lo cubres. Tu 1 BB de ciega ya está puesta y el ante total de 1 BB se cuenta aparte. Pagas 9 BB para un bote final de 21,5 BB: <strong>41,9% de equity</strong> para empatar en fichas, sin contar premios. Compara AQo o A5s contra el rango esperado de all-in, no contra el rango con el que BTN abriría pequeño.</p></div>
+      </div>
+      <details><summary>Cálculo · ¿Cuánto importa que BTN foldee a tu resubida?</summary><p>En el ejemplo de 15 BB, si el ante de 1 BB ya está en el centro y quedan 14 BB detrás de tu ciega, hay 4,5 BB en el bote. Si empujas 14 BB y BTN paga 13 BB más, el bote final es 31,5 BB. Supón un 32% de equity contra su rango de call: en esa rama pierdes de media 3,92 BB frente a foldear. Si BTN foldea el 60%, el all-in gana de media 1,13 BB; si solo foldea el 30%, pierde 1,39 BB. Son supuestos para comparar, no una estimación de ese rival.</p></details>
+      <details><summary>Ejercicio · ¿Cambia el call si el all-in viene de UTG?</summary><p>Con el mismo tamaño, las mismas ciegas y sin otros calls, el precio no cambia. Lo que cambia es la equity de tu mano: si UTG empuja un rango más cerrado que BTN, incluye menos manos débiles contra las que A5s va por delante. Un call rentable contra un rango puede ser fold contra el otro.</p></details>
+
+      <h4 id="respuesta-3bet">D · Abres y te hacen 3-bet</h4>
+      <p>Con 30 BB efectivos, abres CO a 2,2 BB y BTN resube a 7 BB; las ciegas foldean y hay 1 BB de ante total. Pagar cuesta <strong>4,8 BB</strong> para un bote final de <strong>16,5 BB</strong>: el umbral directo es 29,1%. Quedan 23 BB detrás (SPR ≈ 1,4) y juegas fuera de posición, de modo que el precio no basta para decidir.</p>
+      <div class="grid">
+        <div class="panel"><strong>Fold · KJo</strong><p>Abrirla sin acción previa no obliga a defenderla. Contra una resubida estrecha te enfrentas a manos que dominan tu rey o tu jota y puedes acabar jugando un bote grande con una pareja débil.</p></div>
+        <div class="panel"><strong>Call · AQs</strong><p>Puede defenderse contra un BTN que resube por valor y también de farol: tiene más formas de mejorar y gana a parte de ese rango. Contra una resubida muy estrecha o mayor, vuelve a evaluar. No pagues solo porque ya invertiste 2,2 BB.</p></div>
+        <div class="panel"><strong>4-bet all-in · QQ</strong><p>Puede empujar por valor contra un rango que resube amplio y paga con suficientes manos peores. Si solo esperas calls de un rango muy fuerte, no des por hecho que empujar supera a pagar. Con 30 BB, una 4-bet pequeña puede dejar tan poco detrás que debes calcular tu respuesta al all-in antes de elegirla.</p></div>
+      </div>
+      <details><summary>Ejercicio · ¿Y si el 3-bet viene de BB?</summary><p>Ahora, si pagas, tendrás posición postflop. Eso puede mejorar un call, pero no implica que BB resuba igual que BTN o que puedas ignorar un tamaño mayor. Compara rango, tamaño y posición antes de trasladar la decisión.</p></details>
+
+      <h4 id="ajuste-icm">E · Burbuja: ajusta quién puede eliminarte</h4>
+      <p>El modelo ICM estima el valor esperado en premios de cada stack. Cerca de un premio, los calls que ponen en riesgo todo el stack pueden exigir más equity que las pot odds en fichas. Cuando tú cubres al rival y este evita arriesgarse, puedes encontrar más robos; si te cubre, ese mismo plan no se traslada. No hay un porcentaje único: cambian los stacks, los premios y quién cubre a quién.</p>
+      <div class="scroll" role="region" aria-label="Comparación de fichas y valor de premio en burbuja" tabindex="0">
+        <table style="--table-min: 28rem">
+          <caption>Ejemplo: quedan cuatro; premios de 50, 30 y 20 unidades. Antes de pagar ciegas y antes: CO 12 BB, BTN 40 BB, SB 6 BB y tú en BB con 20 BB. CO foldea, BTN empuja y SB foldea. BB puso 1 BB de ciega y 1 BB de ante.</caption>
+          <thead><tr><th scope="col">Resultado</th><th scope="col">Tu stack</th><th scope="col">Tu valor esperado en premios</th></tr></thead>
           <tbody>
-            <tr>
-              <th scope="row"><span class="number">60 BB</span><br>Subida</th>
-              <td>55+, ATs+, A5s, KTs+, QTs+, JTs, T9s, AJo+, KQo</td>
-              <td>44+, A8s+, A2s–A5s, K9s+, Q9s+, J9s+, T9s, 98s, ATo+, KJo+, QJo</td>
-              <td>33+, A2s+, K8s+, Q9s+, J9s+, T8s+, 98s, 87s, A9o+, KTo+, QTo+, JTo</td>
-              <td>22+, A2s+, K5s+, Q7s+, J8s+, T8s+, 97s+, 86s+, 76s, 65s, A5o+, K9o+, Q9o+, J9o+, T9o</td>
-              <td>K9s: ejemplo de subida si BB foldea mucho.</td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="number">30 BB</span><br>Subida</th>
-              <td>66+, ATs+, A5s, KTs+, QTs+, JTs, AJo+, KQo</td>
-              <td>55+, A9s+, A4s–A5s, KTs+, QTs+, J9s+, T9s, ATo+, KJo+, QJo</td>
-              <td>44+, A2s+, K9s+, Q9s+, J9s+, T9s, 98s, A9o+, KTo+, QTo+, JTo</td>
-              <td>22+, A2s+, K7s+, Q8s+, J8s+, T8s+, 98s, 87s, A5o+, KTo+, QTo+, JTo, T9o</td>
-              <td>QTs: ejemplo de subida; decide antes qué harás ante una resubida.</td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="number">18 BB</span><br>Subida pequeña</th>
-              <td>77+, ATs+, KJs+, QJs, AJo+, KQo</td>
-              <td>66+, A9s+, A5s, KTs+, QTs+, JTs, ATo+, KQo</td>
-              <td>44+, A5s+, KTs+, QTs+, J9s+, T9s, A9o+, KJo+, QJo</td>
-              <td>33+, A2s+, K8s+, Q9s+, J9s+, T9s, 98s, A8o+, KTo+, QTo+, JTo</td>
-              <td>AJs: ejemplo de subida; no amplíes sin plan si BB resube mucho.</td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="number">10 BB</span><br>Candidatos a all-in</th>
-              <td>66+, ATs+, KQs, AJo+</td>
-              <td>55+, A9s+, KJs+, QJs, ATo+, KQo</td>
-              <td>44+, A7s+, KTs+, QTs+, JTs, A9o+, KJo+</td>
-              <td>22+, A2s+, K9s+, QTs+, JTs, T9s, A5o+, KTo+, QJo</td>
-              <td>A5s o QTs: ejemplos de all-in si BB no paga demasiado.</td>
-            </tr>
+            <tr><th scope="row">Foldeas</th><td>18 BB</td><td>27,60</td></tr>
+            <tr><th scope="row">Pagas y ganas</th><td>39,5 BB</td><td>37,72</td></tr>
+            <tr><th scope="row">Pagas y pierdes</th><td>0 BB</td><td>0</td></tr>
           </tbody>
         </table>
       </div>
-      <p><strong>Cómo leerla:</strong> «s» = mismo palo; «o» = palos distintos; «66+» = parejas desde 66 hasta AA; «KTs+» = KTs, KJs y KQs. «A2s–A5s» incluye los ases del mismo palo entre A2s y A5s. La columna de SB da ejemplos, no un rango mixto de completar y subir.</p>
-      <p><strong>Ajusta, no memorices a ciegas:</strong> sin antes hay menos fichas por robar; con ciegas que pagan o resuben mucho, recorta aperturas marginales. Si queda una eliminación para premios y te cubre una ciega, no copies el rango de una fase media. BB no tiene columna de apertura: si todos foldean, gana el bote sin actuar. Si SB completa o alguien ya abrió, ya no estás abriendo un bote limpio.</p>
-      <h3>Si alguien ya abrió: no uses la matriz como tabla de calls</h3>
-      <div class="grid">
-        <div class="panel"><strong>30 BB · CO contra UTG</strong><p>UTG selectivo abre a 2,3 BB. KJo, que puede abrir en CO sin acción previa, puede foldear aquí: se enfrenta a un rango más fuerte y aún quedan tres jugadores por hablar.</p></div>
-        <div class="panel"><strong>30 BB · BB contra BTN</strong><p>BTN abre a 2 BB, SB foldea. Sin antes, BB pone 1 BB para un bote final de 4,5 BB: necesita un 22% de equity directa. Con 87s puede defender, pero el precio no garantiza recuperar toda esa equity jugando fuera de posición.</p></div>
-        <div class="panel"><strong>10 BB · BTN contra HJ</strong><p>A5s puede empujar si todos foldean, pero si HJ selectivo ya abrió, foldear puede ser mejor. Su rango de apertura no es lo mismo que el rango con el que una ciega defiende.</p></div>
-      </div>
-      <details><summary>Ejercicio · ¿Abrirías KJo en BTN con 30 BB?</summary><p>Si te llega limpia y las ciegas foldean mucho, una subida pequeña puede ganar las fichas muertas. Si UTG abrió y HJ pagó, foldear evita pagar contra dos rangos y dejar que las ciegas resuban. La posición es idéntica; la acción previa no.</p></details>
+      <p>Si pagas, arriesgas 18 BB para un bote de 39,5 BB; se devuelve a BTN la parte de su all-in que no cubres. El umbral en fichas es <strong>45,6%</strong>. En este ejemplo ICM, ignorando empates, necesitas ganar alrededor del <strong>73,2%</strong> para que pagar iguale el valor de foldear: 27,60 / 37,72. Con un 55% hipotético, el call gana fichas en promedio, pero pierde valor en premios. Es el cálculo de este reparto, no un umbral para todas las burbujas.</p>
     </section>
 
     <section id="flop" aria-labelledby="flop-titulo">

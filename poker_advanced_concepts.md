@@ -11,7 +11,7 @@
 
 ## Guía práctica para un torneo pequeño de Texas Hold'em NL
 
-**Para estudiar con tablas y manos comparadas:** [Guías visuales de preflop, flop, SPR y faroles](poker_visual_guides.html).
+**Para estudiar con cuadrículas de 13 × 13 y manos comparadas:** [Matrices de apertura para mesas de 6 y 9](poker_visual_guides.html#preflop) y [decisiones preflop cuando ya hubo acción](poker_visual_guides.html#preflop-con-accion): defender BB, jugar contra limpers, afrontar all-ins o 3-bets y ajustar por ICM. El HTML también incluye las guías de flop, SPR y faroles.
 
 ### 1. Selección de manos al inicio y robos desde posición
 
